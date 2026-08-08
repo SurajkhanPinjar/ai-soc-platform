@@ -1,0 +1,22 @@
+server:
+  port: 8081
+
+spring:
+
+  application:
+    name: ingestion-service
+
+  kafka:
+    bootstrap-servers: localhost:9092
+
+    admin:
+      auto-create: true
+
+    producer:
+      acks: all
+      retries: 3
+      properties:
+        linger.ms: 5
+        enable.idempotence: true
+
+
